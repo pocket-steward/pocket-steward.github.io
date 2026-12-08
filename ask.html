@@ -18,7 +18,7 @@
         <ul>
           <li>You cannot read a field without that window. There is no silent read of values.</li>
           <li>You are not told whether an unticked field is empty or kept back.</li>
-          <li>Nothing is remembered between requests. The visitor is asked each time.</li>
+          <li>No approval or field selection carries over. The visitor is asked each time.</li>
           <li>Every request is written to the visitor's log with your origin, also when nothing is released.</li>
         </ul>
         <p><strong>Your origin must be on this steward's caller list.</strong> A site that is not listed gets no window and no value; the shared read <code>list_fields</code> tells it so, with <code>releaseOpenToYou: false</code> and a sentence in <code>whyNot</code>. This copy of Pocket Steward lists two sites, the demo diner and the demo hotel. Every page on a listed origin may ask, so list an origin only if you trust everything served on it. To ask a steward you host yourself, add your exact origin to <code>bridge/callers.js</code>, the one list to edit.</p>
@@ -56,7 +56,7 @@
         <ul>
           <li>One to six field names, each at most once, only from the list above.</li>
           <li>A purpose of 10 to 140 characters. The visitor reads it, marked as your own unchecked words.</li>
-          <li>No other input. You cannot pass the visitor's name, email or any text about them.</li>
+          <li>No other argument is accepted. The purpose is the only free text you send; it is shown and logged as you wrote it.</li>
         </ul>
         <p><a href="./">Back to Pocket Steward</a></p>
       </section>

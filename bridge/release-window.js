@@ -139,12 +139,12 @@ export class ReleaseWindow {
         state.facePicture.append(ReleaseWindow.faceFigure(last.hash, `Last accepted (${last.reference})`));
       }
       state.faceRow.classList.add("changed");
-      state.faceText.textContent = `No face this time: ${face.reason} When you last released a value to ${state.caller} (${last.reference}), its assistant files could be read (fingerprint ${last.mark}). Treat this like a CHANGE: nothing here says what its assistant is now.`;
+      state.faceText.textContent = `No face this time: ${face.reason} When you last released a value to ${state.caller} (${last.reference}), its manifest and listed definitions could be read (fingerprint ${last.mark}). Treat this like a CHANGE: nothing here says what its assistant is now.`;
       return;
     }
     state.mark = face.mark;
     state.hash = face.hex;
-    const about = `This face is drawn from the assistant files ${state.caller} publishes (fingerprint ${face.mark}). ${limits}`;
+    const about = `This face is drawn from the agent manifest of ${state.caller} and the assistant definitions it lists (fingerprint ${face.mark}). ${limits}`;
     if (!last) {
       state.facePicture.append(ReleaseWindow.faceFigure(face.hex, "Now"));
       const before = state.vault.hasAsked(state.caller) ? "You have not released a value to this site in this browser yet" : "This is the first time this site asks in this browser";
@@ -164,7 +164,7 @@ export class ReleaseWindow {
     }
     state.facePicture.append(ReleaseWindow.faceFigure(face.hex, "Now"));
     state.faceRow.classList.add("changed");
-    state.faceText.textContent = `${about} It has CHANGED since you last released a value to this site (${last.reference}, fingerprint ${last.mark}): its published assistant files are different. Nothing here says whether the change is harmless. The warning stays until you release under the new face or the site goes back to the old one.`;
+    state.faceText.textContent = `${about} It has CHANGED since you last released a value to this site (${last.reference}, fingerprint ${last.mark}): its manifest or one of the listed definitions is different. Nothing here says whether the change is harmless. The warning stays until you release under the new face or the site goes back to the old one.`;
   }
 
   /** One face with its caption. The SVG holds only numbers worked out from the hash. */

@@ -1,9 +1,10 @@
-// A small face drawn from the SHA-256 of a site's public assistant definition.
-// The same definition always gives the same face. When a site changes its assistant's
-// instructions or tools, the face changes, and the visitor can see that before releasing a field.
-// A face is a reminder, not proof. It covers the published files that describe the
-// assistant: not the page's own code, the model the site uses, or what the site does with
-// a value once it has it. It says "these files differ from last time", never "this site is safe".
+// A small face drawn from the SHA-256 of a site's agent manifest and the network definitions
+// the manifest lists. The same texts always give the same face. When one of them changes,
+// the face changes, and the visitor can see that before releasing a field.
+// A face is a reminder, not proof. It covers those texts only: not the page's own code
+// (the action module the manifest names is page code), the model the site uses, or what the
+// site does with a value once it has it. It says "these texts differ from last time", never
+// "this site is safe".
 export class Face {
   static TIMEOUT_MS = 4000;
 
