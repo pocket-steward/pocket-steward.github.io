@@ -44,7 +44,9 @@ export class Face {
       if (networks.length === 0) {
         return { ok: false, reason: "The site lists no assistant." };
       }
-      const parts = [];
+      // The manifest goes in as the site serves it: it names the networks, the partner
+      // sites and the page's action module, so a change there is a change to the assistant.
+      const parts = [`agent-manifest.json\n${manifestText}`];
       for (const network of networks) {
         const url = new URL(network.hocon, manifestUrl);
         if (url.origin !== manifestUrl.origin) {
