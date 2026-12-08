@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pocket_steward",
+      "front_man": "pocket_steward_assistant",
+      "aliases": [
+        "pocket_steward",
+        "pocket_steward_assistant"
+      ],
+      "url": "pocket_steward"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

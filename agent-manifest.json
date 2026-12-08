@@ -1,0 +1,83 @@
+{
+  "brand": "Pocket Steward Assistant",
+  "networks": [
+    {
+      "name": "pocket_steward",
+      "front_man": "pocket_steward_assistant",
+      "hocon": "./pocket_steward.network.json",
+      "description": "Keep a few facts about yourself in this browser, and decide field by field what another site's assistant may learn.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which fields can I keep here, and what have I filled in?",
+        "Set my diet to vegetarian and my allergens to peanuts.",
+        "Which sites asked for my fields, and what did I release?",
+        "Keep a note: the mushroom risotto at the harbour place was good.",
+        "Delete everything I keep here.",
+        "Can you email my details to a restaurant?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pocket_steward",
+    "front_man": "pocket_steward_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a3f12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pocket_steward",
+        "front_man": "pocket_steward_assistant",
+        "aliases": [
+          "pocket_steward",
+          "pocket_steward_assistant"
+        ],
+        "url": "pocket_steward"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_vault_state",
+      "list_fields",
+      "set_field",
+      "add_note",
+      "search_notes",
+      "forget_everything",
+      "release_fields"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ask a Pocket Steward: for site builders</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <span class="brand">Pocket Steward</span>
+      <p>For site builders: how your site asks a visitor's steward for a field.</p>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="what-heading">
+        <h2 id="what-heading">What you get, and what you do not</h2>
+        <p>Your site names the fields it wants and says why. The visitor ticks, in Pocket Steward's own window, which values leave. You receive the ticked values and the names of the rest.</p>
+        <ul>
+          <li>You cannot read a field without that window. There is no silent read of values.</li>
+          <li>You are not told whether an unticked field is empty or kept back.</li>
+          <li>Nothing is remembered between requests. The visitor is asked each time.</li>
+          <li>Every request is written to the visitor's log with your origin, also when nothing is released.</li>
+        </ul>
+        <p><strong>Your origin must be on this steward's caller list.</strong> A site that is not listed gets no window and no value; the shared read <code>list_fields</code> tells it so, with <code>releaseOpenToYou: false</code> and a sentence in <code>whyNot</code>. This copy of Pocket Steward lists two sites, the demo diner and the demo hotel. Every page on a listed origin may ask, so list an origin only if you trust everything served on it. To ask a steward you host yourself, add your exact origin to <code>bridge/callers.js</code>, the one list to edit.</p>
+      </section>
+      <section class="panel" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">The fields</h2>
+        <p>Ask by these names: <code id="field-names">diet, allergens, languages, access_needs, home_area, budget_note</code>.</p>
+        <p>Values are the visitor's own words, up to 160 characters each. Do not expect a fixed vocabulary. Show the visitor any word you could not use.</p>
+      </section>
+      <section class="panel" aria-labelledby="agent-heading">
+        <h2 id="agent-heading">From your site's agent network</h2>
+        <ol>
+          <li>In your network definition, give the agent that should ask this tool: <code>"tools": ["STEWARD_ORIGIN/pocket_steward"]</code></li>
+          <li>In your <code>agent-manifest.json</code>, allow the steward as a partner: <code>"allowed_peers": ["STEWARD_ORIGIN"]</code></li>
+          <li>In that agent's instructions, say when to ask and for what. For example: <q>When the visitor asks what they can eat and has not told you their diet in this chat, ask pocket_steward to have the visitor release the fields diet and allergens, and say they are to find dishes the visitor can eat. Ask for no other field. If nothing is released, ask the visitor whether they want to type it here instead.</q></li>
+        </ol>
+        <p>The runtime shows its consent card on your page first. After the visitor agrees there, Pocket Steward's window opens.</p>
+      </section>
+      <section class="panel" aria-labelledby="direct-heading">
+        <h2 id="direct-heading">From a plain button, with no model</h2>
+        <p>Open <code>STEWARD_ORIGIN/bridge/action-bridge.html</code> in a window from inside a click. The bridge posts <code>{protocol: "nsdeploy-actions-v1", type: "ready"}</code> to its opener. Answer with <code>{protocol: "nsdeploy-actions-v1", type: "connect"}</code> and one port of a <code>MessageChannel</code>, then post on your port:</p>
+        <pre><code>{ "id": 1, "type": "execute", "name": "release_fields",
+  "args": { "fields": ["diet", "allergens"],
+            "purpose": "to find dishes you can eat here" },
+  "requestId": "a fresh UUID" }</code></pre>
+        <p>The reply on the port is <code>{id, ok, value}</code>. When the visitor released something, <code>value</code> is:</p>
+        <pre><code>{ "ok": true, "reference": "REL-0001",
+  "released": { "diet": "vegetarian" },
+  "notReleased": ["allergens"] }</code></pre>
+        <p>When nothing was released, <code>value.ok</code> is <code>false</code> and <code>value.reason</code> says so. Check that the <code>ready</code> message comes from the window you opened and from the steward's origin before you answer it. One window serves one request; open a new one to ask again.</p>
+        <p>The demo diner does exactly this in one file of about a hundred lines, <code>js/ask_steward.js</code>.</p>
+      </section>
+      <section class="panel" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Rules the steward enforces</h2>
+        <ul>
+          <li>One to six field names, each at most once, only from the list above.</li>
+          <li>A purpose of 10 to 140 characters. The visitor reads it, marked as your own unchecked words.</li>
+          <li>No other input. You cannot pass the visitor's name, email or any text about them.</li>
+        </ul>
+        <p><a href="./">Back to Pocket Steward</a></p>
+      </section>
+    </main>
+  </body>
+</html>

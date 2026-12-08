@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pocket Steward</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <span class="brand">Pocket Steward</span>
+      <p>A few facts about you, kept in this browser. Other sites' assistants can ask for them by name. You tick what leaves, each time.</p>
+    </header>
+    <main>
+      <section class="panel" aria-labelledby="try-heading">
+        <h2 id="try-heading">Try it in a minute</h2>
+        <ol>
+          <li>Fill in a field or two below, or press “Use sample values”.</li>
+          <li>Open <a id="demo-diner" href="https://harbour-diner-demo.github.io/">Harbour Diner</a>, a made-up diner on another site, and press “Ask my Pocket Steward”.</li>
+          <li>A window of this site opens over the diner, with nothing ticked. Tick what the diner may learn.</li>
+          <li>Then open <a id="demo-hotel" href="https://quay-hotel-demo.github.io/">Quay Hotel</a>, a second made-up site, and press its “Ask my Pocket Steward”. It asks for different fields, and the window asks you again.</li>
+        </ol>
+        <div class="actions"><button id="sample-button" type="button" class="secondary">Use sample values</button></div>
+        <p id="sample-status" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="fields-heading">
+        <h2 id="fields-heading">Your fields</h2>
+        <p>Keep only what you would tell a waiter or a host. No addresses, phone numbers, emails, passwords or card numbers.</p>
+        <form id="fields-form">
+          <div id="fields">
+            <div class="field">
+              <label for="field-diet">Diet</label>
+              <input id="field-diet" name="diet" type="text" maxlength="160" placeholder="Such as vegetarian or halal">
+            </div>
+            <div class="field">
+              <label for="field-allergens">Allergens</label>
+              <input id="field-allergens" name="allergens" type="text" maxlength="160" placeholder="Such as peanuts or shellfish">
+            </div>
+            <div class="field">
+              <label for="field-languages">Languages</label>
+              <input id="field-languages" name="languages" type="text" maxlength="160" placeholder="The languages you read comfortably">
+            </div>
+            <div class="field">
+              <label for="field-access_needs">Access needs</label>
+              <input id="field-access_needs" name="access_needs" type="text" maxlength="160" placeholder="Such as step-free access">
+            </div>
+            <div class="field">
+              <label for="field-home_area">Home area</label>
+              <input id="field-home_area" name="home_area" type="text" maxlength="160" placeholder="A town or district, not an address">
+            </div>
+            <div class="field">
+              <label for="field-budget_note">Budget note</label>
+              <input id="field-budget_note" name="budget_note" type="text" maxlength="160" placeholder="Such as under 20 per meal">
+            </div>
+          </div>
+          <div class="actions"><button type="submit">Save fields</button></div>
+          <p id="fields-status" role="status"></p>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Your notes</h2>
+        <form id="note-form">
+          <div class="field">
+            <label for="note">A short note</label>
+            <input id="note" name="note" type="text" maxlength="400" placeholder="Such as: the mushroom risotto at the harbour place was good">
+          </div>
+          <div class="actions"><button type="submit">Keep note</button></div>
+          <p id="note-status" role="status"></p>
+        </form>
+        <p id="note-count"></p>
+        <p>Notes stay in this browser, and no other site can ask for them. If you ask the assistant below to find one, that note's text goes to the AI provider you chose.</p>
+      </section>
+      <section class="panel" aria-labelledby="log-heading">
+        <h2 id="log-heading">Who asked, and what you released</h2>
+        <p id="release-none">No site has asked yet.</p>
+        <ul id="release-log"></ul>
+        <p>The log keeps field names, never values.</p>
+      </section>
+      <section class="panel" aria-labelledby="forget-heading">
+        <h2 id="forget-heading">Delete everything</h2>
+        <p>This deletes every field, note and log line kept in this browser. It cannot be undone.</p>
+        <div class="actions"><button id="forget-button" type="button" class="secondary">Delete everything kept here</button></div>
+        <p id="forget-status" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="how-heading">
+        <h2 id="how-heading">How a release works</h2>
+        <ol>
+          <li>Another site's assistant asks for fields by name and says what they are for.</li>
+          <li>A window opens on this site and shows the request, with nothing ticked.</li>
+          <li>You tick what may leave, or release nothing.</li>
+          <li>The asking assistant gets the ticked values and only the names of the rest. It is not told whether a field is empty or kept back; if you tick every field that has a value, the rest can only be empty. If you release nothing, it is told that nothing was released.</li>
+          <li>Once a value is released, the asking site has it. This site cannot take it back or control what that site does with it.</li>
+        </ol>
+        <p>Everything here is stored in this browser only. Clearing the browser's site data deletes it. The assistant below sends your messages to the AI provider you choose. It can read which fields are filled in, not what they hold.</p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask Pocket Steward</h2>
+  <p>The assistant can set a field when you tell it the value, say which fields are filled in, find your notes, and tell you which sites asked for your fields.</p>
+  <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+      <p class="hint">Building a site that wants to ask? <a id="ask-link" href="ask.html">How to ask a Pocket Steward for a field</a>.</p>
+    </main>
+  </body>
+</html>
